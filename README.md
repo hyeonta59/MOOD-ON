@@ -109,6 +109,7 @@
 - **서비스 포트 및 연동 주의:** Frontend(`localhost:3000`)는 Spring Boot(`localhost:8080`)와 통신하며, `AiAnalysisController`는 기본 `localhost:8001`을 사용하고 `SentimentAiClientService`는 `localhost:8000`을 사용하므로 실행 환경에 맞게 포트를 일치시켜야 함
 - **스케줄러 실행:** `ai` 디렉터리에서 `python news_scheduler.py --once`로 1회 실행 가능하며, 주기 실행 간격은 `NEWS_CRAWL_INTERVAL_HOURS`(기본 2시간)로 설정
 
+
 ```powershell
 # 1. AI API 실행 (ai/)
 py -m venv .venv
@@ -126,9 +127,9 @@ npm run dev
 npm run lint
 npm run build
 
+
 ---
----
----
+
 ## 📂 Structure
 
 ```text
@@ -140,3 +141,6 @@ MOOD-ON/
 ├── frontend/
 ├── .gitignore
 └── README.md
+
+
+

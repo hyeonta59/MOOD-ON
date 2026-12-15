@@ -123,7 +123,7 @@ python -m uvicorn ai_api:app --reload --host 0.0.0.0 --port 8001
 # 3. Frontend 실행 (frontend/)
 npm run dev
 npm run lint
-npm run build
+npm run buildd
 
 ---
 

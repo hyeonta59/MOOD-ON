@@ -110,25 +110,6 @@
 - **스케줄러 실행:** `ai` 디렉터리에서 `python news_scheduler.py --once`로 1회 실행 가능하며, 주기 실행 간격은 `NEWS_CRAWL_INTERVAL_HOURS`(기본 2시간)로 설정
 
 
-```powershell
-# 1. AI API 실행 (ai/)
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install fastapi "uvicorn[standard]" python-dotenv mysql-connector-python requests langchain-google-genai
-python -m uvicorn ai_api:app --reload --host 0.0.0.0 --port 8001
-
-# 2. Backend 실행 (backend/)
-.\gradlew.bat test
-.\gradlew.bat bootRun
-
-# 3. Frontend 실행 (frontend/)
-npm run dev
-npm run lint
-npm run build
-
-
----
 
 ## 📂 Structure
 

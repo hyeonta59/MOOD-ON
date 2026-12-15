@@ -101,6 +101,10 @@
 | `GET` | `/api/ai/news-summary/{stock_code}?limit=5` | 최근 뉴스 요약 조회 |
 | `GET` | `/api/ai/final-conclusion/{stock_code}` | 뉴스 및 시장 데이터를 이용한 최종 분석 |
 
+| Type | Endpoint | Description |
+|---|---|---|
+| T | `/api/ai/final-conclusion/{stock_code}` | 뉴스 및 시장 데이터를 이용한 최종 분석 |
+
 ### 실행 및 환경 설정 참고
 
 - **사전 준비:** Java 21, Node.js 및 npm(Vite 8 실행 가능 버전), Python 3.10 이상, MySQL, Google Gemini·네이버 뉴스 API 키(시세 연동 시 한국투자증권 Open API 키) 필요
@@ -109,7 +113,7 @@
 - **서비스 포트 및 연동 주의:** Frontend(`localhost:3000`)는 Spring Boot(`localhost:8080`)와 통신하며, `AiAnalysisController`는 기본 `localhost:8001`을 사용하고 `SentimentAiClientService`는 `localhost:8000`을 사용하므로 실행 환경에 맞게 포트를 일치시켜야 함
 - **스케줄러 실행:** `ai` 디렉터리에서 `python news_scheduler.py --once`로 1회 실행 가능하며, 주기 실행 간격은 `NEWS_CRAWL_INTERVAL_HOURS`(기본 2시간)로 설정
 
-~~~powershell
+```powershell
 # 1. AI API 실행 (ai/)
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
@@ -125,10 +129,8 @@ python -m uvicorn ai_api:app --reload --host 0.0.0.0 --port 8001
 npm run dev
 npm run lint
 npm run build
-```
 
----
-### 📂 Structure
+
 MOOD-ON/
 ├── .vscode/
 ├── ai/
@@ -137,4 +139,3 @@ MOOD-ON/
 ├── frontend/
 ├── .gitignore
 └── README.md
-

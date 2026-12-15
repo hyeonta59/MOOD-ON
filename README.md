@@ -125,3 +125,16 @@ python -m uvicorn ai_api:app --reload --host 0.0.0.0 --port 8001
 npm run dev
 npm run lint
 npm run build
+```
+
+---
+### 📂 Structure
+MOOD-ON/
+├── .vscode/
+├── ai/
+├── backend/
+├── db/
+├── frontend/
+├── .gitignore
+└── README.md
+

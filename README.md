@@ -110,10 +110,9 @@
 - **스케줄러 실행:** `ai` 디렉터리에서 `python news_scheduler.py --once`로 1회 실행 가능하며, 주기 실행 간격은 `NEWS_CRAWL_INTERVAL_HOURS`(기본 2시간)로 설정
 
 
+---
 
-## 📂 Structure
-
-```text
+📂 Structure
 MOOD-ON/
 ├── .vscode/
 ├── ai/
@@ -122,6 +121,4 @@ MOOD-ON/
 ├── frontend/
 ├── .gitignore
 └── README.md
-
-
 

@@ -2,14 +2,14 @@
 
 ## 📌 Overview
 
+<img width="800" alt="그림26" src="https://github.com/user-attachments/assets/d41f6564-3447-4800-94ab-3451f0f0507b" />
+
 주식 종목별 시세와 뉴스 데이터를 수집하고 AI 기반 감성 분석을 통해 투자 정보를 통합 제공하는 웹 기반 주식 투자 지원 플랫폼입니다. 종목별 주가 흐름과 뉴스 감성 분석 결과를 대시보드에서 확인하고, 시장 대비 수익률 및 AI 분석 정보를 비교할 수 있도록 구성했습니다.
 
 - **개발 기간:** 2026.10.28 – 2026.11.20
 - **개발 인원:** 팀 프로젝트
 - **담당 역할:** 주식 데이터 수집 로직 및 대시보드 연동
 - **주요 기능:** 실시간 주가 조회, 종목별 주가 차트, 뉴스 수집·감성 분석·AI 요약, 시장 대비 수익률 시각화, AI 종목 분석 및 작업 상태 조회, 관심 종목·마이페이지
-
-> 분석 결과는 참고 정보이며 투자 권유나 수익을 보장하지 않습니다.
 
 ---
 
@@ -40,6 +40,8 @@
 
 ## 🏗️ Architecture
 
+<img width="850" alt="그림24" src="https://github.com/user-attachments/assets/9716ceba-9bb7-43a9-b650-7321896737b3" />
+
 `React 18` 기반 프론트엔드, `Spring Boot 3.2` 백엔드, `FastAPI` AI 서비스 및 `MySQL 8.0` 데이터베이스로 구성된 구조입니다. 사용자 요청은 REST API를 거쳐 백엔드와 AI 서비스로 전달되며, 시세·뉴스·감성 분석 데이터가 데이터베이스에 저장·조회됩니다.
 
 - **Frontend Tier:** `React 18`, `Vite`, `TypeScript`, `Tailwind CSS` 기반 웹 UI 및 `HTTP/HTTPS` 통신
@@ -48,7 +50,11 @@
 - **Database Tier:** `MySQL 8.0` 기반 사용자(`users`), 관심 종목(`favorites`), 종목(`stocks`), 일별 시세(`stock_prices`), 일별 감성 집계(`stock_daily_sentiment`), 수집 뉴스(`news_articles`), 기사 감성 분석(`news_sentiments`) 데이터 관리
 - **External APIs:** `KIS Open API`, `NAVER API HUB` (네이버 뉴스 검색 API), `Google Gemini API` 연동
 
+---
+
 ### Database ERD
+
+<img width="2274" height="2704" alt="그림25" src="https://github.com/user-attachments/assets/bed086be-8096-4d3a-a23c-257d8efd886c" />
 
 - **사용자 및 관심 종목:** `users`와 `favorites`를 통해 사용자별 관심 종목(`stock_code`) 관리
 - **종목 및 일별 시세:** `stocks`를 기준으로 일별 시세(`stock_prices`) 데이터 관리
@@ -58,15 +64,27 @@
 
 ## 🖼️ UI & Visualization
 
-사용자가 종목별 주가 흐름과 뉴스 분석 결과를 한 화면에서 확인할 수 있도록 대시보드를 구성했습니다. 시세 및 차트, 뉴스 감성 분석, 시장 대비 수익률 등의 정보를 시각화하고 관심 종목과 종목별 상세 분석 기능을 제공합니다.
+메인 대시보드에서 종목별 주가·시장 현황, 뉴스 감성·주가·KOSPI 비교, AI 뉴스 감성 분석, 뉴스 세 줄 요약, AI 투자 가이드를 한눈에 확인할 수 있도록 구성했습니다.
 
-- **통합 대시보드:** 주요 종목 시세와 시장 현황 및 투자 정보 요약
-- **종목별 시세 및 차트:** 종목별 현재 시세와 기간별 주가 흐름 확인
-- **시장 대비 수익률:** 종목별 수익률과 KOSPI 지수 비교 및 시각화
-- **뉴스 감성 분석:** 종목 관련 뉴스의 긍정·중립·부정 감성 통계 및 감성 비교
-- **AI 뉴스 요약:** 종목별 주요 뉴스 요약 및 분석 결과 확인
-- **종목 상세 분석:** 주가 방향 분석과 뉴스 기반 최종 분석 결과 제공
-- **관심 종목 및 사용자 관리:** 관심 종목 등록·조회와 사용자 계정 및 마이페이지 기능
+- **메인 대시보드 - 종목별 주가 및 시장 현황:** 오늘의 주식 용어, 주요 5대 핵심 종목(NAVER, 삼성전자, 삼성전기, 현대차, SK하이닉스) 조회, 선택한 종목의 현재가·등락폭·변동률·AI 감성 점수 확인
+
+  <img width="750" alt="image" src="https://github.com/user-attachments/assets/404d63a9-2672-4186-81b2-fc0541bc8f53" />
+
+- **메인 대시보드 - 뉴스 감성·주가·KOSPI 비교:** 날짜별 AI 감성 지수 시각화, 종목 주가와 KOSPI 지수 비교, 최근 7일간 추이 및 마우스 오버 상세 수치 확인
+
+  <img width="750" alt="image" src="https://github.com/user-attachments/assets/8c2f3802-2b77-418a-ac00-0cb730f5670d" />
+
+- **메인 대시보드 - AI뉴스 감성 분석:** 실시간 감성 지수 및 긍정·중립·부정 기사 비율 시각화, 시장 지수 대비 변동 흐름과 AI 안심 방어 가이드 제공
+
+  <img width="650" alt="image" src="https://github.com/user-attachments/assets/39449a83-af2c-44a0-9a41-c3735050db28" />
+
+- **메인 대시보드 - 뉴스 세 줄 요약:** 실시간 경제·증권 뉴스의 핵심 내용을 3줄 요약으로 제공
+
+  <img width="650" alt="image" src="https://github.com/user-attachments/assets/81f1b3a1-040e-444d-8e01-2dc1bbd842b0" />
+
+- **메인 대시보드 - AI뉴스 감성 분석 및 투자 가이드:** AI 최종 분석 결론 및 추천 포지션, 지지선·목표 저항선 등 분할 매수·리스크 관리 가이드 제공
+
+  <img width="800" alt="image" src="https://github.com/user-attachments/assets/e6f2632a-d76e-4e1f-9e7f-41f1ebac0df1" />
 
 ---
 
@@ -107,7 +125,6 @@ python -m uvicorn ai_api:app --reload --host 0.0.0.0 --port 8001
 npm run dev
 npm run lint
 npm run build
-
 
 ---
 

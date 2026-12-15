@@ -129,8 +129,13 @@ python -m uvicorn ai_api:app --reload --host 0.0.0.0 --port 8001
 npm run dev
 npm run lint
 npm run build
+```
 
+---
 
+### 📂 Structure
+
+```text
 MOOD-ON/
 ├── .vscode/
 ├── ai/
@@ -139,3 +144,15 @@ MOOD-ON/
 ├── frontend/
 ├── .gitignore
 └── README.md
+```
+
+
+
+
+
+
+
+
+
+
+
